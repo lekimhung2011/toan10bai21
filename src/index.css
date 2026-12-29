@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* KaTeX rules — inline math NEVER clips subscripts or shifts baseline */
+.katex {
+  font-size: 1.05em;
+}
+
+.katex-display {
+  margin: 0.5em 0;
+}
+
+.math-prose {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.math-inline {
+  display: inline;
+}
+
+.math-block-scroll {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* IPA typography — never italic, never monospace, full phonetic glyph coverage */
+.ipa {
+  font-family: "Noto Sans", "Gentium Plus", "Charis SIL", "DejaVu Sans", "Segoe UI", "Arial Unicode MS", sans-serif;
+  font-style: normal;
+  font-variant-ligatures: none;
+  font-synthesis: none;
+  font-size: 1.05em;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  word-break: break-word;
+}
+
+/* Clean custom range sliders */
+input[type="range"].lab-slider {
+  accent-color: #0284c7;
+  cursor: pointer;
+}
+
+.dark input[type="range"].lab-slider {
+  accent-color: #38bdf8;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #38bdf8;
+}
+
+/* Subtle horizontal scrollbar hiding for compact mobile tab bar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print stylesheet for Formula Sheet PDF export */
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-formula-sheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-formula-card {
+    break-inside: avoid;
+    border: 1px solid #cbd5e1 !important;
+    margin-bottom: 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

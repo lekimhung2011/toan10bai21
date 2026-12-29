@@ -1,0 +1,6 @@
+{
+  "name": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
+  "description": "Ứng dụng học tập song ngữ Việt – Anh Toán 10 (KNTT Tập 2) Bài 21: Đường tròn trong mặt phẳng toạ độ (trang 43–47) với mô phỏng tương tác, SGK tương tác, luyện tập, bảng từ vựng IPA và Gia sư AI.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
